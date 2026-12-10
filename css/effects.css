@@ -1,0 +1,15 @@
+/* Scroll agents: pointers that select and reveal text */
+.agents{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+.agent{position:absolute;left:0;top:0;width:18px;height:18px;will-change:transform;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.agent svg{width:18px;height:18px;display:block}
+.sbox{position:absolute;left:0;top:0;border:1px solid var(--select);transition:opacity .35s;will-change:transform}
+.sbox i{position:absolute;width:7px;height:7px;background:var(--fg);border:1px solid var(--select)}
+.sbox i:nth-child(1){top:-4px;left:-4px}.sbox i:nth-child(2){top:-4px;right:-4px}.sbox i:nth-child(3){bottom:-4px;left:-4px}.sbox i:nth-child(4){bottom:-4px;right:-4px}
+.sbox b{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);background:var(--select);color:#fff;font:500 10px/1 var(--f-mono);padding:3px 6px;border-radius:3px;white-space:nowrap}
+.pend-t .ch{visibility:hidden}
+.pend-t .ch.on{visibility:visible}
+.ch.caret{box-shadow:3px 0 0 -1px var(--select)}
+.pend-w{clip-path:inset(0 100% 0 0);-webkit-clip-path:inset(0 100% 0 0)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;z-index:80}
